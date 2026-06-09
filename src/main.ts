@@ -101,17 +101,20 @@ async function boot(): Promise<void> {
     bannerTimer = 3.2;
   };
 
-  // Enter: pointer lock + audio (must be a user gesture).
+  // Enter: pointer lock + audio (must be a user gesture). enterPointerlock
+  // handles vendor prefixes and keeps engine.isPointerLock in sync, which the
+  // camera input needs to switch from drag-look to captured free-look.
+  const lockPointer = () => {
+    if (!document.pointerLockElement) engine.enterPointerlock();
+  };
   const enter = () => {
     titleEl.classList.add("hidden");
-    canvas.requestPointerLock?.();
+    lockPointer();
     void audio.start();
   };
   titleEl.addEventListener("click", enter);
   enterEl.addEventListener("click", enter);
-  canvas.addEventListener("click", () => {
-    if (!document.pointerLockElement) canvas.requestPointerLock?.();
-  });
+  canvas.addEventListener("pointerdown", lockPointer);
   window.addEventListener("keydown", (e) => {
     if (e.code === "KeyR") {
       location.hash = `seed=${(Math.random() * 0xffffffff) >>> 0}`;
