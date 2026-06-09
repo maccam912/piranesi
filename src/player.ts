@@ -46,7 +46,8 @@ export function createPlayer(scene: Scene, plan: HousePlan, canvas: HTMLCanvasEl
     strideAccum: 0,
     update(dt: number) {
       dt = Math.min(dt, 0.05);
-      const fwd = camera.getDirection(Vector3.Forward());
+      // Scene is right-handed: Forward(true) = (0,0,-1), the actual view direction.
+      const fwd = camera.getDirection(Vector3.Forward(true));
       const right = camera.getDirection(Vector3.Right());
 
       let ix = 0, iz = 0, iy = 0;
