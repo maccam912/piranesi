@@ -1,6 +1,6 @@
 /**
- * Atmosphere through the ears: ambient music, a synthesized surf bed that
- * swells with the tide (filtered noise — no asset needed), random echoing
+ * Atmosphere through the ears: a synthesized surf bed that swells with the
+ * tide (filtered noise — no asset needed), random echoing
  * drips on the lower levels, and distance-paced footsteps that turn into
  * wading splashes when you're in the water.
  */
@@ -54,18 +54,6 @@ export function createAudio(): HouseAudio {
       if (started) return;
       started = true;
       ctx = new AudioContext();
-
-      // ambient music, quiet and looping
-      try {
-        const music = await fetchBuffer(ctx, BASE + "ambient.ogg");
-        const src = ctx.createBufferSource();
-        src.buffer = music;
-        src.loop = true;
-        const g = ctx.createGain();
-        g.gain.value = 0.16;
-        src.connect(g).connect(ctx.destination);
-        src.start();
-      } catch { /* music is optional */ }
 
       // surf bed: looping noise -> lowpass -> slow swell LFO
       const len = ctx.sampleRate * 4;

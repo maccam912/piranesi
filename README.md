@@ -45,8 +45,8 @@ geometry, and determinism checks. `npm test`.
 - The whole House renders as a handful of **thin-instanced** master meshes.
 - Movement/collision is the same pure grid walker the tests use; the camera
   just follows it.
-- Audio: Web Audio — ambient loop, synthesized tide surf (filtered noise),
-  echoing drips, footsteps that become wading splashes in the water.
+- Audio: Web Audio — synthesized tide surf (filtered noise), echoing drips,
+  footsteps that become wading splashes in the water.
 
 ## Development
 
@@ -60,8 +60,8 @@ node scripts/smoke.mjs   # headless-Chrome screenshot tour (needs local Chrome)
 
 ## Credits
 
-3D models (Graveyard Kit) and audio (Music Loops "Infinite Descent", RPG Audio
-footsteps, Foley water) by **[Kenney](https://kenney.nl)** — CC0.
+3D models (Graveyard Kit) and audio (RPG Audio footsteps, Foley water) by
+**[Kenney](https://kenney.nl)** — CC0.
 Built with [BabylonJS](https://babylonjs.com).
 
 > “The Beauty of the House is immeasurable; its Kindness infinite.”
