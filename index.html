@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#172029" />
+    <meta name="description" content="An atmospheric first-person walk through an endless tidal house." />
+    <title>The House — an explorative experience</title>
+  </head>
+  <body>
+    <main id="experience">
+      <canvas id="world" aria-label="An immersive 3D exploration of a vast tidal house"></canvas>
+
+      <div id="vignette" aria-hidden="true"></div>
+      <div id="grain" aria-hidden="true"></div>
+
+      <section id="loading" class="screen" aria-live="polite">
+        <p class="eyebrow">AN EXPLORATION</p>
+        <h1>The House</h1>
+        <div class="loading-line"><i></i></div>
+        <p class="loading-copy">Gathering salt, stone, and distant light</p>
+      </section>
+
+      <section id="arrival" class="screen hidden" aria-labelledby="arrival-title">
+        <p class="eyebrow">THE HALLS ARE WAITING</p>
+        <h1 id="arrival-title">The House</h1>
+        <p class="arrival-copy">A place of tides, statues, and impossible distances.</p>
+        <button id="enter" type="button">Enter the halls <span aria-hidden="true">→</span></button>
+        <p class="controls">W A S D to walk &nbsp;·&nbsp; mouse to look &nbsp;·&nbsp; E to read</p>
+      </section>
+
+      <section id="hud" class="hidden" aria-label="Exploration status">
+        <div class="topbar">
+          <div class="place"><span class="dot"></span><span id="location">THE LOWEST HALLS</span></div>
+          <div class="tide"><span>TIDE</span><strong id="tide-state">FALLING</strong></div>
+        </div>
+        <div id="crosshair" aria-hidden="true"><i></i><b></b></div>
+        <div id="prompt" aria-live="polite"></div>
+        <div class="bottombar">
+          <button id="sound" type="button" aria-pressed="false">Sound: off</button>
+          <p>Move slowly. The House has all the time there is.</p>
+          <button id="help" type="button">Controls</button>
+        </div>
+      </section>
+
+      <section id="reading" class="panel hidden" aria-live="polite" aria-labelledby="reading-title">
+        <button class="close" type="button" aria-label="Close reading">×</button>
+        <p class="eyebrow">INSCRIBED IN STONE</p>
+        <h2 id="reading-title">A fragment</h2>
+        <p id="reading-text"></p>
+        <p class="dismiss">Press E or click to continue</p>
+      </section>
+
+      <section id="instructions" class="panel hidden" aria-labelledby="instructions-title">
+        <button class="close" type="button" aria-label="Close controls">×</button>
+        <p class="eyebrow">HOW TO WANDER</p>
+        <h2 id="instructions-title">Take your time</h2>
+        <dl>
+          <dt>W A S D</dt><dd>Walk through the halls</dd>
+          <dt>Mouse</dt><dd>Look around</dd>
+          <dt>E</dt><dd>Read a nearby inscription</dd>
+          <dt>Esc</dt><dd>Release the mouse</dd>
+        </dl>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

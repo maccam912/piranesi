@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+:root { color: #e8e4d8; background: #111922; font-family: "DM Mono", ui-monospace, monospace; }
+* { box-sizing: border-box; }
+html, body, #experience { width: 100%; min-height: 100%; margin: 0; overflow: hidden; }
+body { background: #111922; }
+button { font: inherit; color: inherit; cursor: pointer; }
+#world { width: 100vw; height: 100dvh; display: block; touch-action: none; outline: none; }
+#vignette, #grain { position: fixed; inset: 0; pointer-events: none; z-index: 3; }
+#vignette { background: radial-gradient(ellipse at center, transparent 38%, rgba(1, 6, 11, .12) 62%, rgba(2, 6, 10, .68) 130%); }
+#grain { opacity: .09; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E"); mix-blend-mode: screen; }
+.screen { position: fixed; inset: 0; z-index: 5; display: grid; align-content: center; justify-items: center; text-align: center; background: radial-gradient(circle at 50% 45%, rgba(23, 34, 43, .88), #111920 80%); transition: opacity .8s ease, visibility .8s ease; }
+.screen.hidden, .hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+#loading h1, #arrival h1, .panel h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; letter-spacing: -.04em; }
+#loading h1 { font-size: clamp(4rem, 10vw, 8rem); line-height: .8; margin: .5rem 0 2.8rem; }
+#arrival { background: radial-gradient(circle at 50% 45%, rgba(15, 30, 42, .62), rgba(5, 10, 15, .9)); }
+#arrival h1 { font-size: clamp(5rem, 14vw, 10rem); line-height: .72; margin: .7rem 0 1.8rem; text-shadow: 0 0 38px rgba(183, 213, 221, .24); }
+.eyebrow { margin: 0; color: #a8bbba; letter-spacing: .23em; font-size: .59rem; }
+.loading-line { width: 172px; height: 1px; background: rgba(222, 232, 226, .18); overflow: hidden; }
+.loading-line i { display: block; height: 100%; background: #b7d1cb; animation: load 2.1s ease-in-out infinite; }
+@keyframes load { from { transform: translateX(-100%); } to { transform: translateX(200%); } }
+.loading-copy { margin-top: 1.2rem; color: #809492; font-size: .62rem; letter-spacing: .08em; }
+.arrival-copy { max-width: 24rem; margin: 0 1.4rem 2.2rem; color: #c4c9c3; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.45rem; line-height: 1.1; }
+#enter { padding: 1rem 1.35rem .9rem; border: 1px solid rgba(213, 234, 224, .58); background: rgba(208, 228, 220, .08); letter-spacing: .13em; font-size: .67rem; text-transform: uppercase; transition: color .25s, background .25s, transform .25s; }
+#enter:hover, #enter:focus-visible { color: #18252c; background: #d7e7df; transform: translateY(-2px); }
+#enter span { margin-left: 1.2rem; font-size: 1rem; }
+.controls { margin-top: 1.4rem; color: #82918f; font-size: .56rem; letter-spacing: .08em; }
+#hud { position: fixed; inset: 0; z-index: 4; transition: opacity .4s ease; pointer-events: none; }
+.topbar, .bottombar { position: absolute; display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 1.5rem clamp(1rem, 3vw, 3rem); color: #ced8d2; font-size: .59rem; letter-spacing: .13em; }
+.topbar { top: 0; }
+.place, .tide { display: flex; align-items: center; gap: .6rem; }
+.dot { display: inline-block; width: .32rem; height: .32rem; border: 1px solid #b4d9cf; border-radius: 50%; box-shadow: 0 0 9px #8eb9ae; }
+.tide { color: #829895; }
+.tide strong { color: #bcd2ca; font-weight: 500; }
+.bottombar { bottom: 0; gap: 1rem; }
+.bottombar p { margin: 0; flex: 1; text-align: center; color: rgba(214, 224, 217, .54); font-family: "Cormorant Garamond", Georgia, serif; font-size: .95rem; letter-spacing: .015em; }
+.bottombar button { pointer-events: auto; padding: 0; border: 0; background: transparent; color: #a9bbb5; font-size: .57rem; letter-spacing: .12em; text-transform: uppercase; }
+.bottombar button:hover, .bottombar button:focus-visible { color: white; }
+#crosshair { position: absolute; top: 50%; left: 50%; width: 15px; height: 15px; transform: translate(-50%, -50%); opacity: .78; }
+#crosshair i, #crosshair b { position: absolute; display: block; background: #d9e4dc; box-shadow: 0 0 4px #b0ddd1; }
+#crosshair i { width: 1px; height: 15px; left: 7px; top: 0; } #crosshair b { width: 15px; height: 1px; left: 0; top: 7px; }
+#prompt { position: absolute; top: calc(50% + 2.2rem); width: 100%; text-align: center; color: #dae6dc; font-size: .61rem; letter-spacing: .16em; text-transform: uppercase; text-shadow: 0 1px 8px #000; transition: opacity .2s; }
+.panel { position: fixed; z-index: 7; top: 50%; left: 50%; width: min(30rem, calc(100vw - 2.4rem)); transform: translate(-50%, -50%); padding: clamp(2rem, 7vw, 4rem); border: 1px solid rgba(198, 220, 209, .27); background: rgba(14, 25, 31, .94); box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, .45); transition: opacity .3s ease, visibility .3s ease; }
+.panel::before { position: absolute; inset: .45rem; border: 1px solid rgba(198, 220, 209, .08); content: ""; pointer-events: none; }
+.panel .close { position: absolute; top: 1rem; right: 1.1rem; z-index: 1; border: 0; background: transparent; color: #a7bbb4; font-family: Georgia, serif; font-size: 1.5rem; line-height: 1; }
+.panel h2 { margin: .7rem 0 1.5rem; font-size: 3rem; line-height: .9; }
+#reading-text { margin: 0; color: #d8d5ca; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.45rem; line-height: 1.28; }
+.dismiss { margin: 2rem 0 0; color: #819591; font-size: .54rem; letter-spacing: .12em; text-transform: uppercase; }
+dl { margin: 1.6rem 0 0; display: grid; grid-template-columns: 5.2rem 1fr; row-gap: 1rem; color: #d5d9d1; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.1rem; }
+dt { color: #a7c9bf; font-family: "DM Mono", monospace; font-size: .59rem; letter-spacing: .08em; padding-top: .23rem; } dd { margin: 0; }
+@media (max-width: 560px) { .bottombar p { display: none; } .bottombar { padding-bottom: 1.2rem; } .controls { max-width: 17rem; line-height: 1.8; } }
