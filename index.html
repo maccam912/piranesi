@@ -2,67 +2,129 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#172029" />
-    <meta name="description" content="An atmospheric first-person walk through an endless tidal house." />
-    <title>The House — an explorative experience</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07121a" />
+    <meta
+      name="description"
+      content="An atmospheric first-person journey through an infinite House of statues, tides, and stars."
+    />
+    <title>Piranesi — The House</title>
   </head>
   <body>
-    <main id="experience">
-      <canvas id="world" aria-label="An immersive 3D exploration of a vast tidal house"></canvas>
+    <canvas id="world" aria-label="First-person view of the House"></canvas>
 
-      <div id="vignette" aria-hidden="true"></div>
-      <div id="grain" aria-hidden="true"></div>
-
-      <section id="loading" class="screen" aria-live="polite">
-        <p class="eyebrow">AN EXPLORATION</p>
-        <h1>The House</h1>
-        <div class="loading-line"><i></i></div>
-        <p class="loading-copy">Gathering salt, stone, and distant light</p>
-      </section>
-
-      <section id="arrival" class="screen hidden" aria-labelledby="arrival-title">
-        <p class="eyebrow">THE HALLS ARE WAITING</p>
-        <h1 id="arrival-title">The House</h1>
-        <p class="arrival-copy">A place of tides, statues, and impossible distances.</p>
-        <button id="enter" type="button">Enter the halls <span aria-hidden="true">→</span></button>
-        <p class="controls">W A S D to walk &nbsp;·&nbsp; mouse to look &nbsp;·&nbsp; E to read</p>
-      </section>
-
-      <section id="hud" class="hidden" aria-label="Exploration status">
-        <div class="topbar">
-          <div class="place"><span class="dot"></span><span id="location">THE LOWEST HALLS</span></div>
-          <div class="tide"><span>TIDE</span><strong id="tide-state">FALLING</strong></div>
+    <main id="ui">
+      <section id="intro" class="veil" aria-labelledby="intro-title">
+        <div class="intro-card">
+          <p class="eyebrow">AN INTERACTIVE REVERIE</p>
+          <h1 id="intro-title">PIRANESI</h1>
+          <div class="rule"><span></span></div>
+          <p class="subtitle">The House is measureless.<br />The tide remembers every hall.</p>
+          <button id="enter" type="button">
+            <span>ENTER THE HOUSE</span>
+            <small>Headphones recommended</small>
+          </button>
+          <p class="controls-hint"><b>WASD</b> walk · <b>Mouse</b> look · <b>E</b> observe · <b>M</b> map</p>
         </div>
-        <div id="crosshair" aria-hidden="true"><i></i><b></b></div>
-        <div id="prompt" aria-live="polite"></div>
-        <div class="bottombar">
-          <button id="sound" type="button" aria-pressed="false">Sound: off</button>
-          <p>Move slowly. The House has all the time there is.</p>
-          <button id="help" type="button">Controls</button>
+        <p class="unofficial">A fan-made atmospheric interpretation</p>
+      </section>
+
+      <section id="loading" class="veil is-hidden" aria-live="polite">
+        <div class="loading-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p>THE HOUSE IS OPENING</p>
+        <small id="loading-detail">Raising the halls from the sea…</small>
+      </section>
+
+      <div id="hud" class="is-hidden">
+        <div class="top-left">
+          <p class="hud-label">VESTIBULE</p>
+          <h2 id="place-name">The Hall of First Light</h2>
+          <p id="place-detail">LOWER HOUSE · WESTERN ROOMS</p>
+        </div>
+
+        <div class="top-center" aria-hidden="true">
+          <div id="compass-track"><span>N</span><i></i><span>E</span><i></i><span>S</span><i></i><span>W</span></div>
+          <div class="compass-notch"></div>
+        </div>
+
+        <div class="top-right">
+          <p class="hud-label">TIDE</p>
+          <div class="tide-row"><span id="tide-state">RISING</span><b id="tide-height">⅔</b></div>
+          <div class="tide-meter"><i id="tide-fill"></i></div>
+          <p id="tide-eta">HIGH WATER IN 03:42</p>
+        </div>
+
+        <div id="crosshair" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div id="observe-prompt" class="is-hidden"><kbd>E</kbd><span>OBSERVE</span></div>
+
+        <div class="bottom-left">
+          <span id="sound-state">SOUND ON</span>
+          <span class="dot">·</span>
+          <span><b>M</b> MAP</span>
+          <span class="dot">·</span>
+          <span><b>N</b> MUTE</span>
+        </div>
+
+        <div class="bottom-right">
+          <p><span id="discovered-count">1</span> / 25 HALLS REMEMBERED</p>
+          <div class="discovery-line"><i id="discovery-fill"></i></div>
+        </div>
+      </div>
+
+      <section id="observation" class="panel is-hidden" aria-live="polite">
+        <p class="eyebrow">OBSERVATION <span id="observation-number">I</span></p>
+        <h2 id="observation-title">The Bearer of Birds</h2>
+        <p id="observation-text">Time has smoothed the face, but not the tenderness of the hands.</p>
+        <button id="close-observation" type="button">RETURN TO THE HALL</button>
+      </section>
+
+      <section id="map" class="panel map-panel is-hidden" aria-labelledby="map-title">
+        <header>
+          <div>
+            <p class="eyebrow">A PARTIAL RECORD</p>
+            <h2 id="map-title">The Lower House</h2>
+          </div>
+          <button id="close-map" type="button" aria-label="Close map">CLOSE <kbd>M</kbd></button>
+        </header>
+        <div class="map-body">
+          <div id="map-grid" aria-label="Map of discovered halls"></div>
+          <aside>
+            <p class="map-current-label">YOU ARE IN</p>
+            <h3 id="map-current">The Hall of First Light</h3>
+            <p id="map-note">The sea can be heard beneath the paving stones.</p>
+            <dl>
+              <div><dt>HALLS</dt><dd id="map-discovered">1 / 25</dd></div>
+              <div><dt>STATUES</dt><dd id="statues-discovered">0 / 7</dd></div>
+              <div><dt>TIDE</dt><dd id="map-tide">RISING</dd></div>
+            </dl>
+          </aside>
+        </div>
+        <p class="map-footnote">The plan changes with every remembering.</p>
+      </section>
+
+      <section id="pause" class="veil is-hidden">
+        <div class="pause-card">
+          <p class="eyebrow">THE HOUSE WAITS</p>
+          <h2>Return to the halls?</h2>
+          <button id="resume" type="button">CONTINUE</button>
+          <p><b>R</b> return to the vestibule · <b>N</b> toggle sound</p>
         </div>
       </section>
 
-      <section id="reading" class="panel hidden" aria-live="polite" aria-labelledby="reading-title">
-        <button class="close" type="button" aria-label="Close reading">×</button>
-        <p class="eyebrow">INSCRIBED IN STONE</p>
-        <h2 id="reading-title">A fragment</h2>
-        <p id="reading-text"></p>
-        <p class="dismiss">Press E or click to continue</p>
-      </section>
+      <div id="toast" class="is-hidden" role="status">
+        <p>HALL REMEMBERED</p>
+        <strong id="toast-title">The Hall of First Light</strong>
+      </div>
 
-      <section id="instructions" class="panel hidden" aria-labelledby="instructions-title">
-        <button class="close" type="button" aria-label="Close controls">×</button>
-        <p class="eyebrow">HOW TO WANDER</p>
-        <h2 id="instructions-title">Take your time</h2>
-        <dl>
-          <dt>W A S D</dt><dd>Walk through the halls</dd>
-          <dt>Mouse</dt><dd>Look around</dd>
-          <dt>E</dt><dd>Read a nearby inscription</dd>
-          <dt>Esc</dt><dd>Release the mouse</dd>
-        </dl>
-      </section>
+      <div id="touch-controls" class="is-hidden" aria-label="Touch controls">
+        <div id="move-pad" class="touch-pad"><i id="move-stick"></i></div>
+        <div id="look-pad" class="look-pad"><span>DRAG TO LOOK</span></div>
+        <button id="touch-observe" class="is-hidden" type="button">OBSERVE</button>
+        <button id="touch-map" type="button">MAP</button>
+      </div>
     </main>
+
+    <noscript>This experience requires JavaScript.</noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

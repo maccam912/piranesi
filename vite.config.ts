@@ -1,6 +1,10 @@
 import { defineConfig } from "vite";
 
-// GitHub Pages serves this project beneath the repository name, not from `/`.
 export default defineConfig({
   base: "./",
+  build: {
+    target: "es2022",
+    sourcemap: false,
+    chunkSizeWarningLimit: 2200,
+  },
 });
